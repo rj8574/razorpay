@@ -77,7 +77,8 @@ public class PaymentServiceImpl implements PaymentService {
                 payment.setErrorDescription(failure.errorDescription());
             }
             case PaymentResult.Success success -> {
-
+                log.warn("Invalid state");
+                return  null;
             }
 
         }
@@ -88,7 +89,7 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     public PaymentResponse capture(UUID merchantId, UUID paymentId) {
-        Payment payment=paymentRepository.findByIdAndMerchantID(paymentId,merchantId).orElseThrow(
+        Payment payment=paymentRepository.findByIdAndMerchantId(paymentId,merchantId).orElseThrow(
                 ()-> new ResourceNotFoundException("Payment" ,paymentId));
 
 

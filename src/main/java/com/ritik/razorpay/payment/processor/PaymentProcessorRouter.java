@@ -3,9 +3,13 @@ package com.ritik.razorpay.payment.processor;
 import com.ritik.razorpay.common.enums.PaymentMethod;
 import com.ritik.razorpay.payment.processor.dto.PaymentProcessorRequest;
 import com.ritik.razorpay.payment.processor.dto.PaymentProcessorResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
 import java.util.Map;
 
+@Component
+@RequiredArgsConstructor
 public class PaymentProcessorRouter {
 
     private Map<PaymentMethod,PaymentProcessor> paymentProcessors;

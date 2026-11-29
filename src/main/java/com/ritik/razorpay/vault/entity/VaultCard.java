@@ -1,13 +1,21 @@
 package com.ritik.razorpay.vault.entity;
 
 import com.ritik.razorpay.common.entity.BaseEntity;
+import com.ritik.razorpay.common.enums.CardBrand;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
 @Table(name = "vault_card")
+@Builder
+@AllArgsConstructor
+@RequiredArgsConstructor
+@Getter
+@Setter
+@NoArgsConstructor
 public class VaultCard extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -21,7 +29,7 @@ public class VaultCard extends BaseEntity {
     @Column(nullable = false)
     private byte[] encryptedDek;
     @Column(nullable = false)
-    private String brand;
+    private CardBrand brand;
 
     @Column (nullable = false)
     private String expiryMonth;
@@ -29,7 +37,7 @@ public class VaultCard extends BaseEntity {
     private String expiryYear;
 
     @Column (nullable = false)
-    private String CardHolderName;
+    private String cardHolderName;
 
     private LocalDateTime deletedAt;
 }

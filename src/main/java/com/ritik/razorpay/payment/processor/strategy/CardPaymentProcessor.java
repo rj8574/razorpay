@@ -4,26 +4,32 @@ import com.ritik.razorpay.common.utils.RandomizerUtil;
 import com.ritik.razorpay.payment.processor.dto.PaymentProcessorRequest;
 import com.ritik.razorpay.payment.processor.dto.PaymentProcessorResponse;
 import com.ritik.razorpay.payment.processor.PaymentProcessor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class CardPaymentProcessor implements PaymentProcessor {
+
+    private static  final String PAN_CARD_DECLINED ="400000000000002";
+    private static  final String PAN_CARD_EXPIRED ="400000000000069";
 
     @Override
     public PaymentProcessorResponse charge(PaymentProcessorRequest request) {
-        final String VPA_CODE_FAIL ="fail@okaxis";
 
-        String bankCode =request.methodDetails() !=null ?
-                request.methodDetails().get("vpa").toString():null;
+        String pan =request.pan();
 
-        if(VPA_CODE_FAIL.equals(bankCode)){
-            return new PaymentProcessorResponse.Failure("CARD_REJECTED",
-                    "Banked rejected the transition registration");
+        if(PAN_CARD_DECLINED.equals(pan)){
+            log.warn("Card_declined");
+            return new PaymentProcessorResponse.Failure("CARD_DECLINED","card declined");
 
         }
-        String processorRef ="UPI_PROCESSOR_"+ RandomizerUtil.randomBase64(16);
-        String bankRef="http://REDIRECT_BANK.com"+processorRef;
+        if(PAN_CARD_EXPIRED.equals(pan)){
+            log.warn("Card_expired");
+            return new PaymentProcessorResponse.Failure("CARD_EXPIRED","card expired");
 
+        }
+        String processorRef ="CARD_PROCESSOR_"+ RandomizerUtil.randomBase64(16);
+        return new PaymentProcessorResponse.Pending(processorRef);
 
-        return new PaymentProcessorResponse.Success(processorRef,bankRef);
 
     }
 }
